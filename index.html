@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f7eff3">
+  <title>Shopp Locket Xuân An💕</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="heart">♥</span><span>Shopp Locket Xuân An💕</span></div>
+    <button class="refresh" id="refresh" aria-label="Làm mới">↻</button>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="manage">▦ Vận hành</button>
+    <button class="tab" data-tab="locket">♡ Locket</button>
+    <button class="tab" data-tab="prices">▥ Bảng giá</button>
+  </nav>
+
+  <main>
+    <section id="manage" class="page">
+      <h1>Quản lý Locket</h1>
+      <div class="panel">
+        <label for="username">Username / link Locket</label>
+        <input id="username" placeholder="Nhập username Locket">
+        <button class="primary" id="lookup">Kiểm tra & làm mới trạng thái</button>
+      </div>
+      <div class="panel status">
+        <div class="statusline"><b id="statusText">● Sẵn sàng</b><strong id="accountLabel">@chưa_chọn</strong></div>
+        <p>Nhập username phía trên để tra cứu, dùng thử 24H hoặc quản lý tính năng.</p>
+        <div class="two">
+          <button class="soft" data-action="dns">📲 Cài hồ sơ DNS</button>
+          <button class="soft" data-action="dns-copy">📋 Sao chép link DNS</button>
+          <button class="soft" data-action="dns-rotate">🔄 Đổi mới DNS</button>
+          <button class="soft green" id="trial">🎁 Dùng thử 24H</button>
+        </div>
+        <pre class="result" id="result">API proxy chưa được kiểm tra.</pre>
+      </div>
+      <div class="notice" id="health">✓ Giao diện đã sẵn sàng. Hãy cấu hình backend để kết nối API.</div>
+      <div class="tiles">
+        <button class="tile" data-open="bonus">🎁<b>5 App VIP</b></button>
+        <button class="tile" data-open="pinned-note">✍️<b>Ghim Note ❄️</b></button>
+        <button class="tile" data-open="notes">📝<b>Ghi chú (20)</b></button>
+        <button class="tile" data-open="frames">🖼️<b>Khung riêng</b></button>
+        <button class="tile" data-open="widgets">📱<b>Widget 7 ngày</b></button>
+        <button class="tile" data-open="music-note">💿<b>Đĩa Nhạc</b></button>
+        <button class="tile" data-open="preferences">🎨<b>Cá nhân hóa</b></button>
+        <button class="tile" data-open="gold-since">⭐<b>Ngày Gold</b></button>
+        <button class="tile" data-open="ai-key">🤖<b>AI Key</b></button>
+        <button class="tile" data-open="diagnose">🩺<b>Kiểm tra lỗi</b></button>
+        <button class="tile" data-open="fun">🎮<b>Góc vui & XP</b></button>
+        <button class="tile" data-open="wallet">💰<b>Ví đại lý</b></button>
+      </div>
+    </section>
+
+    <section id="locket" class="page hidden">
+      <h1>Tính năng Locket</h1>
+      <div class="panel">
+        <h2>Thao tác API</h2>
+        <p>Chọn tính năng trong danh sách bên dưới. Tài khoản phải thuộc quyền quản lý hợp lệ của API.</p>
+        <div class="action-list" id="actionList"></div>
+      </div>
+    </section>
+
+    <section id="prices" class="page hidden">
+      <h1>Bảng giá</h1>
+      <div class="price"><div><b>Locket 1 năm</b><small>Kích hoạt theo điều kiện nhà cung cấp</small></div><strong>59.000đ</strong></div>
+      <div class="price"><div><b>Locket vĩnh viễn</b><small>Kiểm tra điều kiện trước khi đặt</small></div><strong>99.000đ</strong></div>
+      <div class="panel">
+        <label for="orderPlan">Gói cần mua</label>
+        <select id="orderPlan"><option value="vv">Vĩnh viễn</option><option value="1y">1 năm</option></select>
+        <label for="orderUser">Username khách</label>
+        <input id="orderUser" placeholder="username khách">
+        <button class="primary" id="createOrder">Tạo đơn hàng</button>
+      </div>
+      <a class="zalo" href="https://zalo.me/0867626345" target="_blank" rel="noopener">Liên hệ Zalo đặt hàng</a>
+    </section>
+
+    <section class="panel tool hidden" id="toolPanel">
+      <div class="toolhead"><h2 id="toolTitle">Tính năng</h2><button id="closeTool" class="close">✕</button></div>
+      <div id="toolFields"></div>
+      <button class="primary" id="runTool">Thực hiện</button>
+      <pre class="result" id="toolResult"></pre>
+    </section>
+  </main>
+  <footer>Shopp Locket Xuân An💕 · Hỗ trợ qua <a href="https://zalo.me/0867626345">Zalo</a></footer>
+  <script src="./app.js"></script>
+</body>
+</html>
